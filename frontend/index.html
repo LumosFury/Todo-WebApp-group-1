@@ -1,18 +1,104 @@
 <!DOCTYPE html>
-<html lang="en">
+<html class="light" lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TaskFlow - Login</title>
-</head>
-<body>
-    <script>
-        const session = localStorage.getItem('todo_user_session');
-        if (session) {
-            window.location.replace('pages/app.html');
-        } else {
-            window.location.replace('pages/login.html');
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>TaskFlow | High-Productivity Workspace</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#6366f1",
+              "primary-dark": "#4f46e5",
+              "primary-light": "#a5b4fc",
+              "primary-fixed": "#eef2ff",
+              "surface": "#ffffff",
+              "surface-bg": "#f8fafc",
+              "text-dark": "#1f2937",
+              "text-light": "#6b7280",
+              "border": "#e2e8f0",
+            },
+            fontFamily: {
+              headline: ["Manrope"],
+              body: ["Inter"],
+            }
+          },
+        },
+      }
+</script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
         }
-    </script>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #1f2937;
+        }
+        h1, h2, h3 {
+            font-family: 'Manrope', sans-serif;
+        }
+        .scale-98:active {
+            transform: scale(0.98);
+        }
+        html, body {
+            height: 100%;
+            overflow: hidden;
+            background: #f8fafc;
+        }
+</style>
+</head>
+<body class="bg-surface-bg text-text-dark selection:bg-primary-fixed">
+
+<nav class="fixed top-0 w-full z-50 bg-white/80 backdrop-blur-xl flex justify-between items-center px-8 h-16">
+<div class="flex items-center gap-8">
+<span class="text-xl font-black text-text-dark tracking-tight font-headline">TaskFlow</span>
+</div>
+<div class="flex items-center space-x-4">
+<a href="pages/signup.html" class="text-text-light hover:text-primary transition-all scale-98 active:opacity-80 font-medium text-sm">Sign up</a>
+<a href="pages/login.html" class="px-5 py-2 bg-primary text-white rounded-lg font-bold text-sm shadow-lg shadow-indigo-200 hover:bg-primary-dark transition-all scale-98 active:opacity-90">Sign in</a>
+</div>
+</nav>
+
+<main class="relative h-screen w-full flex flex-col items-center justify-center px-6 bg-surface-bg">
+<div class="absolute top-1/4 -left-20 w-96 h-96 bg-primary-fixed rounded-full blur-[120px] pointer-events-none opacity-50"></div>
+<div class="absolute bottom-1/4 -right-20 w-80 h-80 bg-primary-fixed/60 rounded-full blur-[100px] pointer-events-none opacity-50"></div>
+<div class="max-w-4xl w-full text-center z-10">
+<div class="inline-flex items-center px-3 py-1 mb-8 rounded-full bg-white text-text-light font-medium text-xs tracking-wider uppercase border border-border">
+                Productivity Reimagined
+</div>
+<h1 class="text-5xl md:text-7xl font-extrabold text-text-dark tracking-tighter mb-6 leading-[1.1]">
+                Master the Art of <span class="text-primary">Intentional Space.</span>
+</h1>
+<p class="text-lg md:text-xl text-text-light font-body max-w-2xl mx-auto mb-12 leading-relaxed">
+                A minimalist environment designed to strip away the noise. Experience the luxury of a workspace that recedes, letting your focus become the hero.
+</p>
+<div class="flex items-center justify-center gap-4">
+<a href="pages/signup.html" class="group px-8 py-4 bg-primary text-white rounded-lg font-bold text-lg shadow-lg shadow-indigo-200 hover:bg-primary-dark transition-all scale-98 active:opacity-90 flex items-center gap-2">
+                    Start Your Workspace
+                    <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</a>
+</div>
+</div>
+</main>
+
+<footer class="fixed bottom-0 w-full bg-white/80 backdrop-blur-sm flex justify-between items-center px-8 py-6">
+<div class="font-body text-xs text-text-light">
+            &copy; 2024 TaskFlow. All rights reserved.
+</div>
+<div class="flex space-x-6">
+<a class="font-body text-xs text-text-light hover:text-primary transition-colors" href="#">Privacy</a>
+<a class="font-body text-xs text-text-light hover:text-primary transition-colors" href="#">Terms</a>
+<a class="font-body text-xs text-text-light hover:text-primary transition-colors" href="#">Security</a>
+</div>
+</footer>
+
+<script src="js/landing.js"></script>
 </body>
 </html>
